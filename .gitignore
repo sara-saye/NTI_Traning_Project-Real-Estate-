@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+venv/
+.venv/
+
+# Odoo
+*.log
+*.pid
+*.sock
+*.db
+*.dump
+*.sql
+
+# Odoo configuration
+odoo.conf
+*.conf
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
