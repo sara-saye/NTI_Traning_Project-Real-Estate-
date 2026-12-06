@@ -17,4 +17,19 @@ class Property(models.Model):
         ('villa', 'Villa'),
         ('commercial', 'Commercial'),
     ], string='Property Type', required=True)
-    
+    def mark_as_available(self):
+        """Mark property as available"""
+        for record in self:
+            record.write({'available': True, 'description': record.name })  
+        
+            
+    def mark_as_unavailable(self):
+        """Mark property as unavailable"""
+        for record in self:
+            record.write({'available': False, 'description': record.name})
+
+
+    def get_available_properties(self):
+        available_properties =  self.search([('available', '=', True)])  
+        for record in self:    
+            record.write({'description': available_properties.mapped('name')})

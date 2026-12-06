@@ -36,7 +36,45 @@
         <field name="model">real_estate.lease</field>
         <field name="arch" type="xml">
             <form string="Lease">
+            <header>
+            <!-- Buttons to Change between states-->
+            <button name="mark_as_draft" string="Mark as Draft" type="object"
+            invisible="state not in ('active', 'cancelled')" class="oe_highlight"/>
+
+            <button name="mark_as_active" string="Mark as Active" type="object"
+            invisible="state not in ('draft', 'at_risk')" class="oe_highlight"/>
+
+
+            <button name="mark_as_atrisk" string="Mark as At Risk" type="object"
+            invisible="state not in ('active', 'expired')" class="oe_highlight"/>
+
+            <button name="mark_as_expired" string="Mark as Expired" type="object"
+            invisible="state not in ('cancelled', 'at_risk')" class="oe_highlight"/>
+
+            <button name="mark_as_cancelled" string="Mark as Cancelled" type="object"
+            invisible="state not in ('active', 'at_risk', 'expired')" class="oe_highlight"/>
+
+            <!-- button to show tenant name-->
+            <button name="get_tenant_name" string="Show Tenant Name" type="object" class="oe_highlight"/>
+            
+            <field name="state" widget="statusbar"/>
+            </header>
+
                 <sheet>
+            <widget name="web_ribbon" title="Draft" bg_color="text-bg-secondary"
+            invisible="state != 'draft'"/>
+            <widget name="web_ribbon" title="Active" bg_color="text-bg-success"
+            invisible="state != 'active'"/>
+            <widget name="web_ribbon" title="At Risk" bg_color="text-bg-warning"
+            invisible="state != 'at_risk'"/>
+            <widget name="web_ribbon" title="Expired" bg_color="text-bg-danger"
+            invisible="state != 'expired'"/>
+            <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-dark"
+            invisible="state != 'cancelled'"/>
+
+
+
+
                     <div class="oe_title">
                         <h1>
                             <field name="name" placeholder="Lease Name"/>

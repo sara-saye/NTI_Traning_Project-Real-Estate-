@@ -1,12 +1,13 @@
-#from pydantic import ValidationError
-#from odoo.exceptions import UserError
 from odoo import models, fields
 
+
 class Contact(models.Model):
-    _inherit = 'res.users'
+    _inherit = 'res.partner'
+
+    is_tenant = fields.Boolean(string='Is Tenant', default=False)
 
     def toggle_active(self):
-        res = super(Contact, self).toggle_active()
+        res = super().toggle_active()
         for rec in self:
-            rec.write({'comment': 'active status changed'})
-        return res  
+            rec.message_post(body="Active status changed")
+        return res

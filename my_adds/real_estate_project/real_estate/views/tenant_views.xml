@@ -22,6 +22,9 @@
         <field name="model">real_estate.tenant</field>
         <field name="arch" type="xml">
             <form string="Tenant">
+            <header>
+                    <button name="show_name" string="Show name" type="object" class="oe_highlight"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="name"/>
@@ -32,6 +35,11 @@
                         <field name="date_of_birth"/> 
                         <field name="active"/>
                     </group>
+                    <notebook>
+                        <page string="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
