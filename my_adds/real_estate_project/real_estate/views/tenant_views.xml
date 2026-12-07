@@ -17,33 +17,44 @@
     </record>
 
     <!-- Tenant Form View -->
-    <record id="view_id_tenant_form" model="ir.ui.view">
-        <field name="name">tenant.form</field>
-        <field name="model">real_estate.tenant</field>
-        <field name="arch" type="xml">
-            <form string="Tenant">
+<record id="view_id_tenant_form" model="ir.ui.view">
+    <field name="name">tenant.form</field>
+    <field name="model">real_estate.tenant</field>
+    <field name="arch" type="xml">
+        <form string="Tenant">
             <header>
-                    <button name="show_name" string="Show name" type="object" class="oe_highlight"/>
-                </header>
-                <sheet>
+                <button name="show_name" string="Show name" type="object" class="oe_highlight"/>
+            </header>
+            <sheet>
+                <group>
                     <group>
                         <field name="name"/>
                         <field name="email"/>
                         <field name="phone"/>
                         <field name="city"/>
+                    </group>
+                    <group>
+                        <field name="property_type"/>
                         <field name="date_joined"/>
-                        <field name="date_of_birth"/> 
+                        <field name="date_of_birth"/>
+                        <field name="tenant_age"/>
                         <field name="active"/>
                     </group>
-                    <notebook>
-                        <page string="notes">
-                            <field name="notes"/>
-                        </page>
-                    </notebook>
-                </sheet>
-            </form>
-        </field>
-    </record>
+                </group>
+                <notebook>
+                    <page string="Notes">
+                        <field name="notes"/>
+                    </page>
+                </notebook>
+            </sheet>
+            <div class="oe_chatter">
+                <field name="message_follower_ids" widget="mail_followers"/>
+                <field name="activity_ids" widget="mail_activity"/>
+                <field name="message_ids" widget="mail_thread"/>
+            </div>
+        </form>
+    </field>
+</record>
 
     <!-- Tenant Action -->
     <record id="action_tenant" model="ir.actions.act_window">
