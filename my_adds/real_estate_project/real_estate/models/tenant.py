@@ -25,10 +25,13 @@ class Tenant(models.Model):
         ('commercial', 'Commercial'),
     ], string='Property Type', required=True)
 
-    tenant_age = fields.Integer(string='Tenant Age', compute='calculate_age',readonly=True)
+    tenant_age = fields.Integer(string='Tenant Age',readonly=True)
 
 
     def show_name(self):
+
+        if not self.env.user.has_group('real_estate.group_tenant_manager'):
+            raise UserError("Only Tenant Managers can get tenant information.")
         for record in self:
             if record.active:
                 record.write({'notes': 'Tenant is active.'})
@@ -51,15 +54,18 @@ class Tenant(models.Model):
             raise UserError("Email must be provided")
         return super(Tenant, self).create(vals)
 
+    def write(self, vals):
+        """Override write to update tenant_age if date_of_birth is changed"""
+        vals['tenant_age'] = self.calculate_age()
+        return super(Tenant, self).write(vals)
+
     def copy(self, default=None):
         default = dict(default or {})
         default.update({
             'name': self.name + ' (Copy)',
         })
         if self.property_type == 'villa':
-            default.update({
-                'property_type': '',
-            })
+            raise UserError("Cannot duplicate a tenant with property type 'villa'.")
         else:
             default.update({
                 'notes': 'Not villa',

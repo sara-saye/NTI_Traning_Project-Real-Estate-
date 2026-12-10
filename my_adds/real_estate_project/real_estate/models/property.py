@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 
 class Property(models.Model):
     _name = 'real_estate.property'
@@ -17,11 +18,13 @@ class Property(models.Model):
         ('villa', 'Villa'),
         ('commercial', 'Commercial'),
     ], string='Property Type', required=True)
+
     def mark_as_available(self):
         """Mark property as available"""
+        if not self.env.user.has_group('real_estate.group_property_manager'):
+            raise UserError("Only Property Managers can mark properties as available.")
         for record in self:
-            record.write({'available': True, 'description': record.name })  
-        
+            record.write({'available': True})
             
     def mark_as_unavailable(self):
         """Mark property as unavailable"""
@@ -40,3 +43,6 @@ class Property(models.Model):
             'price': 0.0,
         })
         return super().copy(default)
+
+
+

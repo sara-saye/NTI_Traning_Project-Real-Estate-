@@ -46,7 +46,7 @@
 
 
             <button name="mark_as_atrisk" string="Mark as At Risk" type="object"
-            invisible="state not in ('active', 'expired')" class="oe_highlight"/>
+            invisible="state not in ('active', 'expired')" class="oe_highlight" groups="real_estate.group_property_manager"/>
 
             <button name="mark_as_expired" string="Mark as Expired" type="object"
             invisible="state not in ('cancelled', 'at_risk')" class="oe_highlight"/>

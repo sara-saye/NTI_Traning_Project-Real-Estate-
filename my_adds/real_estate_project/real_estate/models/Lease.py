@@ -84,8 +84,16 @@ class Lease(models.Model):
         tenant = self.env['real_estate.tenant'].browse(vals.get('tenant_id'))
         vals['monthly_rent'] = property.price
 
-        vals['deposit_paid'] = 0.1 * vals['monthly_rent']
-        vals['description'] = tenant.name + " " + property.name 
+
+        if self.env.user.has_group('real_estate.group_tenant_manager'):
+            vals['deposit_paid'] = 0.2 * vals['monthly_rent']
+            vals['description'] = "created by manager"
+        elif self.env.user.has_group('real_estate.group_tenant'):
+            vals['deposit_paid'] = 0.1 * vals['monthly_rent']
+            vals['description'] = "created by tenant"
+
+        # vals['deposit_paid'] = 0.1 * vals['monthly_rent']
+        # vals['description'] = tenant.name + " " + property.name 
         return super(Lease, self).create(vals)
 
     def copy(self, default=None):
