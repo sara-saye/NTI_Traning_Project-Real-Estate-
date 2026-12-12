@@ -15,6 +15,7 @@
                 <field name="square_feet"/>
                 <field name="property_type"/>
                 <field name="agent_id"/>
+                <field name="monthly_revenue"/>
             </tree>
         </field>
     </record>
