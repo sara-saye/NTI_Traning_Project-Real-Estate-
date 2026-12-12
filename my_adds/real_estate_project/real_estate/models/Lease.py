@@ -36,6 +36,7 @@ class Lease(models.Model):
         ('expired', 'Expired'),
         ('cancelled', 'Cancelled'),
     ], string='Status', default='draft', required=True)
+    created_by = fields.Many2one('res.users', string='Created By')
 
     ## Lease State Buttons 
     def mark_as_atrisk(self):
@@ -87,10 +88,10 @@ class Lease(models.Model):
 
         if self.env.user.has_group('real_estate.group_tenant_manager'):
             vals['deposit_paid'] = 0.2 * vals['monthly_rent']
-            vals['description'] = "created by manager"
+            #vals['description'] = "created by manager"
         elif self.env.user.has_group('real_estate.group_tenant'):
             vals['deposit_paid'] = 0.1 * vals['monthly_rent']
-            vals['description'] = "created by tenant"
+            #vals['description'] = "created by tenant"
 
         # vals['deposit_paid'] = 0.1 * vals['monthly_rent']
         # vals['description'] = tenant.name + " " + property.name 
